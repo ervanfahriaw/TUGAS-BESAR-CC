@@ -1,0 +1,5 @@
+# dipakai saat build Nginx: hanya folder ini yang dibutuhkan
+*
+!nginx/nginx.conf
+!frontend
+**/.gitkeep

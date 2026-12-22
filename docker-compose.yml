@@ -1,0 +1,59 @@
+# Nama project dikunci supaya deploy manual dan Jenkins mengelola klaster yang sama
+name: rekrutmen-panitia
+
+services:
+  backend:
+    build: ./backend
+    image: rekrutmen-panitia-backend
+    # tanpa "ports" dan "container_name", supaya bisa di-scale
+    expose:
+      - "5000"
+    environment:
+      DB_PATH: /data/panitia.db
+    volumes:
+      - data-panitia:/data
+    networks:
+      - app-net
+    restart: unless-stopped
+    # batas per replika, supaya efek tambah replika kelihatan saat diuji k6
+    cpus: 0.5
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+      start_period: 10s
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    image: rekrutmen-panitia-nginx
+    ports:
+      - "8080:80"
+    networks:
+      - app-net
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # hanya jalan kalau dipanggil: docker compose run --rm k6 run /scripts/stress_test.js
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: http://nginx
+    volumes:
+      - ./tests:/scripts
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  data-panitia:
+    name: event-recruitment-data
