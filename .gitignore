@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Database lokal (data asli ada di Docker volume)
+*.db
+*.db-wal
+*.db-shm
+
+# Rahasia
+.env
