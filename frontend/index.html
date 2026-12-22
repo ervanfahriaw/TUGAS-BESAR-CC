@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rekrutmen Panitia Kampus</title>
+  <link rel="icon" type="image/jpeg" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ikon dipakai berulang lewat <use> -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></symbol>
+    <symbol id="i-daftar" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0zM18 8h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></symbol>
+    <symbol id="i-calon" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm-4.5 10h9a4.5 4.5 0 0 0-9 0z" fill-rule="evenodd"/></symbol>
+    <symbol id="i-orang" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M1.500 19a6.5 6.5 0 0 1 13 0zM15 19a8 8 0 0 0-2-5 5 5 0 0 1 9.5 5z"/></symbol>
+    <symbol id="i-jam" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v4.600l3.5 2.100-1 1.700L11 12.700V7z"/></symbol>
+    <symbol id="i-centang" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.500 14.500-4-4 1.700-1.700 2.300 2.300 5.300-5.300 1.700 1.700z"/></symbol>
+    <symbol id="i-kursi" viewBox="0 0 24 24"><path d="M6 3h12v10H6zM4 14h16v3h-2v4h-2v-4H8v4H6v-4H4z"/></symbol>
+    <symbol id="i-cari" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.200 12.600l5.100 5.100 1.400-1.400-5.100-5.100A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3z"/></symbol>
+  </svg>
+
+  <div id="latar-menu" class="latar-menu" hidden></div>
+
+  <aside id="menu" class="menu">
+    <div>
+      <div class="merek">
+        <img src="img/logo.jpg" alt="" width="34" height="34">
+        <div>
+          <strong>Rekrutmen Panitia</strong>
+          <span>Telkom University</span>
+        </div>
+      </div>
+
+      <div class="cari">
+        <svg class="ikon"><use href="#i-cari"/></svg>
+        <input id="cari" type="search" placeholder="Cari nama atau NIM..." aria-label="Cari nama atau NIM" data-demo="cari">
+      </div>
+
+      <nav aria-label="Menu utama">
+        <p class="judul-grup">Menu Utama</p>
+        <a href="#dashboard" class="menu-item" data-menu="dashboard" data-demo="nav-dashboard">
+          <svg class="ikon"><use href="#i-dashboard"/></svg> Dashboard Ringkasan
+        </a>
+        <a href="#daftar" class="menu-item" data-menu="daftar" data-demo="nav-daftar">
+          <svg class="ikon"><use href="#i-daftar"/></svg> Daftar Jadi Panitia <span class="menu-tambah">+</span>
+        </a>
+        <a href="#calon" class="menu-item" data-menu="calon" data-demo="nav-calon">
+          <svg class="ikon"><use href="#i-calon"/></svg> Calon Panitia <span id="jumlah-menu" class="menu-angka">0</span>
+        </a>
+
+        <p class="judul-grup">Divisi</p>
+        <div id="menu-divisi"></div>
+
+        <div class="kotak-alur">
+          <strong>Alur seleksi</strong>
+          <ol>
+            <li>Daftar dan kirim portofolio</li>
+            <li>Nilai portofolio minimal 60</li>
+            <li>Wawancara</li>
+            <li>Nilai akhir minimal 75</li>
+          </ol>
+        </div>
+      </nav>
+    </div>
+
+    <div class="profil">
+      <span class="bulat">TS</span>
+      <div>
+        <strong>Tim Seleksi</strong>
+        <span>Panitia Kampus</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="utama">
+    <header class="atas">
+      <div class="atas-kiri">
+        <button type="button" id="tombol-menu" class="tombol-ikon" aria-label="Buka atau tutup menu" data-demo="tombol-menu">
+          <svg class="ikon"><use href="#i-menu"/></svg>
+        </button>
+        <span class="pudar">Kampus Utama Telkom University Bandung</span>
+      </div>
+
+      <section class="pelayan" aria-label="Kontainer yang melayani">
+        <span>Dilayani oleh <code id="pelayan-terakhir">belum ada</code></span>
+        <ul id="pelayan-hitung" class="pelayan-hitung"></ul>
+        <button type="button" class="tombol kecil garis" id="cek-10" data-demo="cek-10">Coba 10 request</button>
+        <button type="button" class="tombol kecil garis" id="reset-hitungan" data-demo="reset-hitungan">Hitung ulang</button>
+      </section>
+    </header>
+
+    <main>
+      <!-- ================= dashboard ================= -->
+      <div class="halaman" data-halaman="dashboard">
+        <section class="kartu banner">
+          <div>
+            <h1>Rekrutmen Panitia <em>Kampus</em></h1>
+            <p>Pendaftaran calon panitia per divisi lengkap dengan portofolio, lalu dinilai tim seleksi sampai pengumuman lolos.</p>
+          </div>
+          <div class="banner-tombol">
+            <a href="#daftar" class="tombol utama" data-demo="banner-daftar">+ Daftar Jadi Panitia</a>
+            <a href="#calon" class="tombol gelap" data-demo="banner-calon">Lihat Calon Panitia</a>
+          </div>
+        </section>
+
+        <section class="statistik" aria-label="Ringkasan angka">
+          <article class="kartu stat">
+            <div class="stat-atas"><span>Total Pendaftar</span><i><svg class="ikon"><use href="#i-orang"/></svg></i></div>
+            <p><b id="stat-total" class="koral">0</b> Orang</p>
+            <small>Dari semua divisi</small>
+          </article>
+          <article class="kartu stat">
+            <div class="stat-atas"><span>Menunggu Penilaian</span><i><svg class="ikon"><use href="#i-jam"/></svg></i></div>
+            <p><b id="stat-menunggu">0</b> Orang</p>
+            <small>Portofolio atau wawancara</small>
+          </article>
+          <article class="kartu stat">
+            <div class="stat-atas"><span>Lolos Seleksi</span><i><svg class="ikon"><use href="#i-centang"/></svg></i></div>
+            <p><b id="stat-lolos">0</b> Orang</p>
+            <small>Resmi jadi panitia</small>
+          </article>
+          <article class="kartu stat">
+            <div class="stat-atas"><span>Sisa Kuota</span><i><svg class="ikon"><use href="#i-kursi"/></svg></i></div>
+            <p><b id="stat-sisa">0</b> Kursi</p>
+            <small id="stat-kuota">Menunggu data</small>
+          </article>
+        </section>
+
+        <div class="dua-kolom">
+          <section class="kartu">
+            <div class="judul-kartu">
+              <div>
+                <h2>Pendaftar Terbaru</h2>
+                <p class="pudar">Lima orang terakhir yang mendaftar</p>
+              </div>
+              <a href="#calon" class="tautan" data-demo="lihat-semua">Lihat seluruh daftar →</a>
+            </div>
+            <table class="tabel">
+              <thead><tr><th>Nama &amp; NIM</th><th>Divisi</th><th>Status</th></tr></thead>
+              <tbody id="terbaru"></tbody>
+            </table>
+            <p id="pesan-terbaru" class="pesan-kosong">Memuat data...</p>
+          </section>
+
+          <section class="kartu">
+            <h2>Kuota per Divisi</h2>
+            <div id="kuota-divisi" class="kuota"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================= formulir ================= -->
+      <div class="halaman" data-halaman="daftar" hidden>
+        <div class="judul-halaman">
+          <div>
+            <p class="remah">Menu Utama › <span>Daftar Jadi Panitia</span></p>
+            <h1 id="judul-form">Daftar jadi panitia</h1>
+            <p class="pudar">Isi datanya, pilih satu divisi, lalu sertakan link portofolio.</p>
+          </div>
+          <a href="#calon" class="tombol garis">← Lihat daftar calon</a>
+        </div>
+
+        <div class="form-kolom">
+          <form id="form-daftar" class="kartu" novalidate>
+            <label for="nama">Nama lengkap <b>*</b></label>
+            <input id="nama" name="nama" autocomplete="off" maxlength="80" placeholder="Contoh: Dimas Pratama" data-demo="input-nama">
+            <small class="salah" data-salah="nama"></small>
+
+            <label for="nim">NIM <b>*</b></label>
+            <input id="nim" name="nim" autocomplete="off" inputmode="numeric" maxlength="15" placeholder="10 sampai 15 angka" data-demo="input-nim">
+            <small class="salah" data-salah="nim"></small>
+
+            <label for="division_id">Divisi <b>*</b></label>
+            <select id="division_id" name="division_id" data-demo="input-divisi">
+              <option value="">Pilih divisi</option>
+            </select>
+            <small class="salah" data-salah="division_id"></small>
+
+            <label for="portfolio_url">Link portofolio <b>*</b></label>
+            <input id="portfolio_url" name="portfolio_url" type="url" autocomplete="off" placeholder="https://" data-demo="input-link">
+            <small class="salah" data-salah="portfolio_url"></small>
+
+            <label for="alasan">Kenapa mau gabung? <span class="pudar">(boleh kosong)</span></label>
+            <textarea id="alasan" name="alasan" rows="3" maxlength="500" placeholder="Ceritakan singkat saja" data-demo="input-alasan"></textarea>
+            <small class="salah" data-salah="alasan"></small>
+
+            <div class="baris-tombol">
+              <button type="button" class="tombol garis" id="batal-ubah" data-demo="batal-ubah">Kosongkan</button>
+              <button type="submit" class="tombol utama" id="tombol-kirim" data-demo="kirim">Kirim pendaftaran</button>
+            </div>
+          </form>
+
+          <aside class="kartu pratinjau" aria-label="Pratinjau kartu pendaftar">
+            <div class="pratinjau-atas">
+              <strong>KARTU PENDAFTAR</strong>
+              <span class="lencana">Pratinjau</span>
+            </div>
+            <span id="pratinjau-inisial" class="inisial">?</span>
+            <strong id="pratinjau-nama">Nama kamu</strong>
+            <span id="pratinjau-nim" class="pudar">NIM</span>
+            <span id="pratinjau-divisi" class="lencana">Belum pilih divisi</span>
+            <div class="pratinjau-alasan">
+              <b>Alasan bergabung</b>
+              <p id="pratinjau-alasan">Belum diisi.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= daftar calon ================= -->
+      <div class="halaman" data-halaman="calon" hidden>
+        <div class="judul-halaman">
+          <div>
+            <p class="remah">Menu Utama › <span>Calon Panitia</span></p>
+            <h1>Daftar Calon Panitia</h1>
+            <p class="pudar">Nilai, ubah, atau hapus data pendaftar di sini.</p>
+          </div>
+          <div class="baris-tombol">
+            <button type="button" class="tombol garis" id="segarkan" data-demo="segarkan">Segarkan</button>
+            <a href="#daftar" class="tombol utama" data-demo="tambah">+ Tambah Pendaftar</a>
+          </div>
+        </div>
+
+        <section class="kartu">
+          <div class="saringan">
+            <div class="tab" id="tab-status" role="group" aria-label="Saring status">
+              <button type="button" data-status="" data-demo="status-semua" aria-pressed="true">Semua</button>
+              <button type="button" data-status="Terdaftar" data-demo="status-terdaftar" aria-pressed="false">Terdaftar</button>
+              <button type="button" data-status="Wawancara" data-demo="status-wawancara" aria-pressed="false">Wawancara</button>
+              <button type="button" data-status="Lolos" data-demo="status-lolos" aria-pressed="false">Lolos</button>
+              <button type="button" data-status="Cadangan" data-demo="status-cadangan" aria-pressed="false">Cadangan</button>
+              <button type="button" data-status="Belum Lolos" data-demo="status-belum-lolos" aria-pressed="false">Belum Lolos</button>
+            </div>
+            <select id="filter-divisi" aria-label="Saring divisi" data-demo="filter-divisi">
+              <option value="">Semua divisi</option>
+            </select>
+          </div>
+
+          <table class="tabel">
+            <thead><tr><th>Nama &amp; NIM</th><th>Divisi &amp; Portofolio</th><th>Nilai</th><th>Status</th><th class="kanan">Aksi</th></tr></thead>
+            <tbody id="daftar-calon"></tbody>
+          </table>
+          <p id="pesan-daftar" class="pesan-kosong" role="status">Memuat data...</p>
+          <p id="jumlah-tampil" class="kaki-tabel"></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="kaki">Rekrutmen Panitia Kampus · Tugas Besar Cloud Computing &amp; Containerization</footer>
+  </div>
+
+  <dialog id="dialog-nilai" aria-labelledby="judul-nilai">
+    <form id="form-nilai" novalidate>
+      <h2 id="judul-nilai">Penilaian</h2>
+      <p id="info-nilai" class="pudar"></p>
+
+      <label for="nilai">Nilai (0 sampai 100)</label>
+      <input id="nilai" type="number" min="0" max="100" data-demo="input-nilai">
+      <small class="salah" data-salah="nilai"></small>
+
+      <label for="catatan">Catatan <span class="pudar">(boleh kosong)</span></label>
+      <textarea id="catatan" rows="3" maxlength="500" data-demo="input-catatan"></textarea>
+      <small class="salah" data-salah="catatan"></small>
+
+      <div class="baris-tombol">
+        <button type="button" class="tombol garis" data-tutup data-demo="batal-nilai">Batal</button>
+        <button type="submit" class="tombol utama" data-demo="simpan-nilai">Simpan nilai</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-hapus" aria-labelledby="judul-hapus">
+    <h2 id="judul-hapus">Hapus pendaftaran?</h2>
+    <p id="info-hapus"></p>
+    <div class="baris-tombol">
+      <button type="button" class="tombol garis" data-tutup data-demo="batal-hapus">Batal</button>
+      <button type="button" class="tombol utama" id="konfirmasi-hapus" data-demo="konfirmasi-hapus">Ya, hapus</button>
+    </div>
+  </dialog>
+
+  <div id="kabar" class="kabar" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
