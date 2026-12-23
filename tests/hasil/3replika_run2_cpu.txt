@@ -1,0 +1,5 @@
+﻿rekrutmen-panitia-backend-1  cpu=40.00%  mem=42.34MiB / 256MiB
+rekrutmen-panitia-backend-2  cpu=49.06%  mem=55.15MiB / 256MiB
+rekrutmen-panitia-backend-3  cpu=43.20%  mem=42.28MiB / 256MiB
+rekrutmen-panitia-k6-run-e719c3a62428  cpu=49.19%  mem=55.11MiB / 7.713GiB
+rekrutmen-panitia-nginx-1  cpu=30.87%  mem=15.02MiB / 7.713GiB

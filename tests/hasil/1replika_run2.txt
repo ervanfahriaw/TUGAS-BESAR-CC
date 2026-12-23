@@ -1,0 +1,9 @@
+
+Hasil uji beban 1replika_run2
+  VU puncak        : 100
+  Total request    : 28629
+  Throughput (RPS) : 237.8
+  Latency rata-rata: 180.3 ms
+  Latency p(95)    : 593.5 ms   target < 300 ms  -> GAGAL
+  Error rate       : 0.00 %      target < 1 %     -> LOLOS
+
