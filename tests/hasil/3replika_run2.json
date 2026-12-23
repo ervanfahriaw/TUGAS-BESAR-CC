@@ -1,0 +1,14 @@
+{
+  "label": "3replika_run2",
+  "vus": 100,
+  "jeda_detik": 0.1,
+  "mode": "penuh",
+  "durasi_detik": 120,
+  "total_request": 56630,
+  "rps": 470.3441779658119,
+  "latency_avg_ms": 43.60675942971927,
+  "latency_med_ms": 7.071387,
+  "latency_p95_ms": 245.43594029999946,
+  "latency_max_ms": 1001.352731,
+  "error_rate": 0
+}

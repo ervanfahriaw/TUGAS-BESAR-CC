@@ -1,0 +1,9 @@
+
+Hasil uji beban 3replika_run3
+  VU puncak        : 100
+  Total request    : 60690
+  Throughput (RPS) : 502.9
+  Latency rata-rata: 34.4 ms
+  Latency p(95)    : 191.4 ms   target < 300 ms  -> LOLOS
+  Error rate       : 0.00 %      target < 1 %     -> LOLOS
+

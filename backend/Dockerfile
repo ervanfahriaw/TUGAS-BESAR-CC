@@ -15,4 +15,6 @@ FROM base AS production
 RUN useradd --uid 10001 --create-home appuser && mkdir /data && chown appuser /data
 USER appuser
 EXPOSE 5000
-CMD ["gunicorn", "--workers", "1", "--worker-class", "gthread", "--threads", "4", "--bind", "0.0.0.0:5000", "app:create_app()"]
+# Worker "sync": satu request sekali jalan. Waktu diuji dengan batas 0,5 CPU,
+# 4 thread malah berebut dan throughput turun jauh. Kapasitas ditambah lewat replika.
+CMD ["gunicorn", "--workers", "1", "--worker-class", "sync", "--bind", "0.0.0.0:5000", "app:create_app()"]
