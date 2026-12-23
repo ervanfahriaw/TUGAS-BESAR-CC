@@ -1,0 +1,32 @@
+# Jenkins untuk dijalankan di laptop sendiri. Dari folder repo:
+#   docker compose -f jenkins/docker-compose.yml up -d --build
+# Halaman Jenkins: http://localhost:8081
+name: rekrutmen-cicd
+
+services:
+  jenkins:
+    build: .
+    image: rekrutmen-jenkins
+    # root supaya bisa memakai docker.sock milik host
+    user: root
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  # satu-satunya yang disambungkan ke internet lewat tunnel
+  gerbang:
+    image: nginx:1.30-alpine
+    ports:
+      - "127.0.0.1:8082:80"
+    volumes:
+      - ./gerbang.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - jenkins
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+    name: rekrutmen-jenkins-home
