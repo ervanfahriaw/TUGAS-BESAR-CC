@@ -15,7 +15,7 @@ Aplikasi web untuk mendaftar jadi panitia kampus. Calon panitia memilih divisi d
 
 ## Video demo
 
-[Tonton di YouTube](https://youtu.be/Cefpy7MDoqs) (7 menit 46 detik)
+[Tonton di YouTube](https://youtu.be/q01Ps6rJlTk) (7 menit 46 detik)
 
 Video ini direkam dengan skrip otomatis: skrip menggerakkan kursor dan mengetik perintah, sementara aplikasi, k6, dan Jenkins berjalan sungguhan. Penjelasannya lewat teks di layar. Bagian yang menunggu lama dipercepat 4x dan diberi tanda.
 
